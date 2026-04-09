@@ -1,5 +1,7 @@
 # AI Ticket Routing Demo
 
+**Repository:** [github.com/sherlockwayne/nasscom-ticket-routing-system](https://github.com/sherlockwayne/nasscom-ticket-routing-system)
+
 Hackathon-style demo: **Gradio** talks to a **FastAPI** backend that runs an **Ollama** LLM for classification and resolution drafting, stores **sentence-transformer embeddings** in **MongoDB**, and retrieves similar past tickets with **cosine similarity** (top‑k).
 
 **Data:** [Multilingual customer support tickets on Kaggle](https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets) — same corpus on [Hugging Face](https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets) (no Kaggle API key required for ingest).
@@ -27,8 +29,8 @@ Hackathon-style demo: **Gradio** talks to a **FastAPI** backend that runs an **O
 **Windows (PowerShell):**
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/ticket-routing-demo.git
-cd ticket-routing-demo
+git clone https://github.com/sherlockwayne/nasscom-ticket-routing-system.git
+cd nasscom-ticket-routing-system
 python -m venv .venv
 .\.venv\Scripts\pip install --upgrade pip
 .\.venv\Scripts\pip install -r requirements.txt
@@ -38,8 +40,8 @@ copy .env.example .env
 **macOS / Linux:**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ticket-routing-demo.git
-cd ticket-routing-demo
+git clone https://github.com/sherlockwayne/nasscom-ticket-routing-system.git
+cd nasscom-ticket-routing-system
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
@@ -107,14 +109,14 @@ Download the dataset CSV into `data/`, then:
 **Windows:**
 
 ```powershell
-cd ticket-routing-demo
+cd nasscom-ticket-routing-system
 .\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 **macOS / Linux:**
 
 ```bash
-cd ticket-routing-demo
+cd nasscom-ticket-routing-system
 source .venv/bin/activate
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
@@ -129,7 +131,7 @@ Second terminal, same project root:
 **Windows:**
 
 ```powershell
-cd ticket-routing-demo
+cd nasscom-ticket-routing-system
 $env:FASTAPI_URL="http://127.0.0.1:8000"
 .\.venv\Scripts\python gradio_app.py
 ```
@@ -137,7 +139,7 @@ $env:FASTAPI_URL="http://127.0.0.1:8000"
 **macOS / Linux:**
 
 ```bash
-cd ticket-routing-demo
+cd nasscom-ticket-routing-system
 source .venv/bin/activate
 export FASTAPI_URL=http://127.0.0.1:8000
 python gradio_app.py
@@ -168,7 +170,7 @@ Requires ingested data in Mongo. Full pipeline + LLM calls can be slow.
 ## Project layout
 
 ```
-ticket-routing-demo/
+nasscom-ticket-routing-system/
   app/                 # FastAPI app, config, pipeline, services
   scripts/ingest.py    # Load HF/CSV → embed → MongoDB
   scripts/evaluate.py  # Optional metrics
@@ -177,21 +179,20 @@ ticket-routing-demo/
   .env.example
 ```
 
-## Publishing to GitHub (after clone)
+## Contributing / pushing changes
 
-If you created the repo locally:
+Upstream remote:
+
+```text
+https://github.com/sherlockwayne/nasscom-ticket-routing-system.git
+```
 
 ```bash
-cd ticket-routing-demo
-git init
-git add .
-git commit -m "Initial commit: AI ticket routing demo"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git remote add origin https://github.com/sherlockwayne/nasscom-ticket-routing-system.git   # if needed
 git push -u origin main
 ```
 
-Replace `YOUR_USERNAME/YOUR_REPO` with your GitHub path. Use SSH remote if you prefer.
+Use SSH (`git@github.com:sherlockwayne/nasscom-ticket-routing-system.git`) if you prefer.
 
 ## Security / privacy
 
